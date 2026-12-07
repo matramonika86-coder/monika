@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MarketMate AI – Free Marketing for Small Businesses</title>
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--tx:#0F172A;--mu:#64748B;--pr:#0F766E;--soft:#F0FDFA;--bd:#CBD5E1;--am:#F59E0B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--card:#131C2E;--tx:#E5EDF7;--mu:#94A3B8;--pr:#2DD4BF;--soft:#0F2A2A;--bd:#334155;color-scheme:dark}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--tx)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 5%;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0001}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--pr)}
+nav div button{background:none;border:0;color:var(--tx);font-weight:600;padding:8px 10px;cursor:pointer;border-radius:10px}
+nav div button.on{background:var(--soft);color:var(--pr)}
+.btn{background:var(--pr);color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#042F2E}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.sm{padding:6px 12px;font-size:13px}
+main{padding:24px 5%;max-width:1100px;margin:auto}
+.view{display:none}.view.on{display:block}
+.box{background:var(--card);padding:22px;border-radius:16px;box-shadow:0 4px 18px #0001;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:12px 0}h1 span{color:var(--pr)}
+h2{margin-bottom:12px}p{line-height:1.6}.mu{color:var(--mu);font-size:14px}
+.badge{background:var(--soft);color:var(--pr);padding:5px 12px;border-radius:20px;font-weight:700;font-size:13px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;font-size:15px;background:var(--card);color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.pc{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #0001}
+.pc .im{height:160px;background:linear-gradient(135deg,#0F766E,#F59E0B);display:flex;align-items:center;justify-content:center;font-size:54px}
+.pc img{width:100%;height:160px;object-fit:cover}.pc .in{padding:14px}
+.st{color:var(--am);letter-spacing:2px}.rate span{font-size:24px;cursor:pointer;color:var(--am)}
+.kit{background:var(--soft);padding:12px;border-radius:10px;margin:8px 0;white-space:pre-wrap;line-height:1.5;font-size:14px}
+.stats{display:flex;gap:26px;margin:18px 0;flex-wrap:wrap}.stats b{font-size:24px;display:block}
+.bar{height:14px;background:var(--pr);border-radius:7px;margin:4px 0}
+.pf img{width:90px;height:90px;border-radius:50%;object-fit:cover;background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 20px;border-radius:12px;display:none;z-index:9;max-width:90%}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:8;padding:16px}
+#modal>div{background:var(--card);max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px;border-radius:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Market<span>Mate</span> AI</div>
+  <div id="menu"></div>
+</nav>
+<main>
+
+<section id="v-home" class="view on">
+  <div class="two">
+    <div>
+      <span class="badge">Free forever for sellers · Made for India</span>
+      <h1>Your shop, <span>marketed in 60 seconds</span></h1>
+      <p class="mu">List products at zero cost, earn real customer ratings, and get a ready-to-send marketing kit (Instagram caption + WhatsApp message + festive offer) for every product you upload.</p>
+      <div style="margin:18px 0;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="go('auth')">Start free</button>
+        <button class="btn alt" onclick="demo()">Try demo: Anu’s Bake House</button>
+      </div>
+      <div class="stats"><div><b id="sP">0</b>Products</div><div><b id="sB">0</b>Businesses</div><div><b id="sR">–</b>Site rating</div></div>
+    </div>
+    <div class="box">
+      <h2>Why it’s different</h2>
+      <p><b>1. Auto Marketing Kit.</b> Upload once, get posts for Instagram, WhatsApp and Facebook in your tone.</p><br>
+      <p><b>2. Trust Score.</b> Every business earns a public score from verified customer ratings, so new shops get discovered fairly.</p><br>
+      <p><b>3. Zero cost.</b> No listing fee, no commission, no card needed.</p>
+    </div>
+  </div>
+  <div class="box"><h2>Rate our website ⭐</h2>
+    <div class="rate" id="wStars"></div>
+    <input id="wText" placeholder="Write your review…">
+    <button class="btn" onclick="rateSite()">Submit rating</button>
+  </div>
+</section>
+
+<section id="v-auth" class="view">
+  <div class="two">
+    <div class="box"><h2>Create account</h2>
+      <input id="rN" placeholder="Full name"><input id="rE" placeholder="Email"><input id="rP" placeholder="Phone">
+      <input id="rW" type="password" placeholder="Password">
+      <select id="rR"><option value="owner">Small business owner</option><option value="customer">Customer</option></select>
+      <input id="rB" placeholder="Business name (owners)"><input id="rL" placeholder="Location, e.g. Sarjapur, Bengaluru">
+      <button class="btn" onclick="register()">Register</button></div>
+    <div class="box"><h2>Login</h2>
+      <input id="lE" placeholder="Email"><input id="lW" type="password" placeholder="Password">
+      <button class="btn" onclick="login()">Login</button>
+      <p class="mu" style="margin-top:10px">Demo owner: owner@test.com / 1234<br>Demo customer: customer@test.com / 1234</p></div>
+  </div>
+</section>
+
+<section id="v-market" class="view">
+  <h2>Marketplace</h2>
+  <div class="two"><input id="q" placeholder="Search products…" oninput="renderP()">
+  <select id="fc" onchange="renderP()"><option value="">All categories</option><option>Bakery</option><option>Cafe</option><option>Boutique</option><option>Salon</option><option>Kirana Store</option><option>Restaurant</option></select></div>
+  <div id="plist" class="grid" style="margin-top:12px"></div>
+</section>
+
+<section id="v-studio" class="view">
+  <div class="box"><h2>Upload a product (free)</h2>
+    <div class="two"><div><input id="pn" placeholder="Product name"><input id="pp" type="number" placeholder="Price ₹">
+    <select id="pc"><option>Bakery</option><option>Cafe</option><option>Boutique</option><option>Salon</option><option>Kirana Store</option><option>Restaurant</option></select></div>
+    <div><input id="pd" placeholder="Description, e.g. Fresh, eggless"><input id="pi" type="file" accept="image/*">
+    <button class="btn" onclick="addProduct()">Upload product</button></div></div>
+  </div>
+  <div class="box"><h2>My products &amp; marketing kits</h2><div id="mine" class="grid"></div></div>
+  <div class="box"><h2>Ratings insight</h2><div id="ins"></div></div>
+</section>
+
+<section id="v-profile" class="view">
+  <div class="box pf"><h2>My profile</h2>
+    <img id="pimg" alt="Profile"><input type="file" accept="image/*" onchange="setPic(event)">
+    <input id="eN" placeholder="Name"><input id="eP" placeholder="Phone"><input id="eB" placeholder="Business"><input id="eL" placeholder="Location">
+    <p class="mu" id="pinfo"></p>
+    <button class="btn" onclick="saveProfile()">Save profile</button>
+    <button class="btn alt" onclick="logout()">Logout</button></div>
+</section>
+
+<section id="v-reviews" class="view">
+  <h2>What people say about MarketMate</h2><p class="mu" id="rsum"></p>
+  <div id="rlist" class="grid" style="margin-top:12px"></div>
+</section>
+</main>
+<div id="toast"></div>
+<div id="modal" onclick="if(event.target===this)this.style.display='none'"><div id="mbody"></div></div>
+
+<script>
+var mem={};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]!==undefined?mem[k]:d}}
+function sv(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage is full – try a smaller image')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},2600)}
+function $(i){return document.getElementById(i)}
+
+var users=ld('mm_users',null),prods=ld('mm_products',null),revs=ld('mm_reviews',null),cur=ld('mm_cur',null);
+if(!users){users=[{name:'Anu Sharma',email:'owner@test.com',phone:'9876543210',pass:'1234',role:'owner',biz:'Anu’s Bake House',loc:'Sarjapur, Bengaluru',pic:''},{name:'Rahul',email:'customer@test.com',phone:'9876500000',pass:'1234',role:'customer',biz:'',loc:'Bengaluru',pic:''}];
+prods=[{id:1,name:'Chocolate Cake',price:299,cat:'Bakery',desc:'Fresh, eggless, best seller',img:'',emoji:'🍰',owner:'owner@test.com',biz:'Anu’s Bake House',loc:'Sarjapur, Bengaluru',ratings:[{u:'customer@test.com',s:5}]},
+{id:2,name:'Filter Coffee Pack',price:180,cat:'Cafe',desc:'Fresh ground, 250g',img:'',emoji:'☕',owner:'owner@test.com',biz:'Anu’s Bake House',loc:'Sarjapur, Bengaluru',ratings:[{u:'x',s:4}]}];
+revs=[{name:'Priya',s:5,t:'Very helpful for my shop, easy to use!'},{name:'Arjun',s:4,t:'Product upload is simple.'}];
+sv('mm_users',users);sv('mm_products',prods);sv('mm_reviews',revs)}
+
+var view='home',wS=0;
+function avg(a){return a.length?a.reduce(function(x,y){return x+y.s},0)/a.length:0}
+function starStr(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r)}
+function trust(email){var all=[];prods.forEach(function(p){if(p.owner===email)all=all.concat(p.ratings)});if(!all.length)return null;var a=avg(all),w=Math.min(all.length,10)/10;return Math.round((a/5)*(60+40*w))}
+
+function go(v){if((v==='studio'||v==='profile')&&!cur){toast('Please login first');v='auth'}
+if(v==='studio'&&cur.role!=='owner'){toast('Studio is for business owners');v='market'}
+view=v;document.querySelectorAll('.view').forEach(function(e){e.classList.remove('on')});$('v-'+v).classList.add('on');menu();
+if(v==='market')renderP();if(v==='studio')renderStudio();if(v==='profile')renderProfile();if(v==='reviews')renderRev();window.scrollTo(0,0)}
+function menu(){var m=[['home','Home'],['market','Marketplace'],['reviews','Reviews']];
+if(cur&&cur.role==='owner')m.push(['studio','Studio']);
+if(cur)m.push(['profile','Profile']);else m.push(['auth','Register / Login']);
+$('menu').innerHTML=m.map(function(x){return '<button class="'+(view===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+(cur?'<button onclick="logout()">Logout</button>':'')}
+
+function register(){var n=$('rN').value.trim(),e=$('rE').value.trim().toLowerCase(),w=$('rW').value;
+if(!n||!e||!w){toast('Fill name, email and password');return}
+if(users.some(function(u){return u.email===e})){toast('Email already registered – please login');return}
+var u={name:n,email:e,phone:$('rP').value,pass:w,role:$('rR').value,biz:$('rB').value,loc:$('rL').value,pic:''};
+users.push(u);sv('mm_users',users);cur=u;sv('mm_cur',cur);toast('Welcome, '+n+'!');go(u.role==='owner'?'studio':'market')}
+function login(){var e=$('lE').value.trim().toLowerCase(),w=$('lW').value;
+var u=users.filter(function(x){return x.email===e&&x.pass===w})[0];if(!u){toast('Wrong email or password');return}
+cur=u;sv('mm_cur',cur);toast('Welcome back, '+u.name);go(u.role==='owner'?'studio':'market')}
+function logout(){cur=null;sv('mm_cur',null);toast('Logged out');go('home')}
+function demo(){$('lE').value='owner@test.com';$('lW').value='1234';login()}
+function persist(){users=users.map(function(u){return u.email===cur.email?cur:u});sv('mm_users',users);sv('mm_cur',cur)}
+
+function renderProfile(){$('pimg').src=cur.pic||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"><rect width="90" height="90" fill="#0F766E"/><text x="45" y="58" font-size="40" text-anchor="middle" fill="#fff">'+esc(cur.name[0])+'</text></svg>');
+$('eN').value=cur.name;$('eP').value=cur.phone||'';$('eB').value=cur.biz||'';$('eL').value=cur.loc||'';
+var t=trust(cur.email);$('pinfo').textContent=cur.email+' · '+cur.role+(cur.role==='owner'?' · Trust Score: '+(t===null?'not rated yet':t+'/100'):'')}
+function saveProfile(){cur.name=$('eN').value.trim()||cur.name;cur.phone=$('eP').value;cur.biz=$('eB').value;cur.loc=$('eL').value;persist();toast('Profile updated');renderProfile()}
+function shrink(file,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};i.src=r.result};r.readAsDataURL(file)}
+function setPic(e){var f=e.target.files[0];if(!f)return;shrink(f,200,function(d){cur.pic=d;persist();renderProfile()})}
+
+function addProduct(){if(!cur||cur.role!=='owner'){toast('Owners only');return}
+var n=$('pn').value.trim(),p=$('pp').value;if(!n||!p){toast('Enter product name and price');return}
+function fin(img){prods.push({id:Date.now(),name:n,price:+p,cat:$('pc').value,desc:$('pd').value,img:img||'',emoji:'🛍️',owner:cur.email,biz:cur.biz||cur.name,loc:cur.loc,ratings:[]});sv('mm_products',prods);
+['pn','pp','pd','pi'].forEach(function(i){$(i).value=''});toast('Product uploaded – free, forever!');renderStudio()}
+var f=$('pi').files[0];if(f)shrink(f,500,fin);else fin('')}
+function delP(id){prods=prods.filter(function(p){return p.id!==id});sv('mm_products',prods);renderStudio()}
+
+function imgOf(p){return p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'">':'<div class="im">'+(p.emoji||'🛍️')+'</div>'}
+function renderP(){var q=($('q').value||'').toLowerCase(),c=$('fc').value;
+var l=prods.filter(function(p){return(!c||p.cat===c)&&(p.name+p.desc+p.biz).toLowerCase().indexOf(q)>-1});
+$('plist').innerHTML=l.length?l.map(function(p){var a=avg(p.ratings),t=trust(p.owner);
+return '<div class="pc">'+imgOf(p)+'<div class="in"><b>'+esc(p.name)+'</b> · ₹'+p.price+'<p class="mu">'+esc(p.biz)+(p.loc?' · '+esc(p.loc):'')+'</p><p class="mu">'+esc(p.desc)+'</p>'+
+'<p><span class="st">'+starStr(a)+'</span> <span class="mu">'+(p.ratings.length?a.toFixed(1)+' ('+p.ratings.length+')':'No ratings')+'</span></p>'+(t!==null?'<p class="mu">Trust Score: <b>'+t+'/100</b></p>':'')+
+'<div class="rate">'+[1,2,3,4,5].map(function(n){return '<span onclick="rateP('+p.id+','+n+')">☆</span>'}).join('')+'</div></div></div>'}).join(''):'<p class="mu">No products found.</p>'}
+function rateP(id,s){if(!cur){toast('Login to rate');go('auth');return}
+var p=prods.filter(function(x){return x.id===id})[0];if(p.owner===cur.email){toast('You can’t rate your own product');return}
+p.ratings=p.ratings.filter(function(r){return r.u!==cur.email});p.ratings.push({u:cur.email,s:s});sv('mm_products',prods);toast('Thanks! You rated '+s+' ★');renderP()}
+
+function kit(p){var off=[10,15,20][p.id%3],tag='#'+p.cat.replace(/\s/g,'')+' #'+p.name.replace(/\W/g,'')+' #SupportLocal #ShopSmall';
+var city=(p.loc||'').split(',').pop().trim();if(city)tag+=' #'+city.replace(/\W/g,'');
+return{ig:'✨ New at '+p.biz+'! '+p.name+' – '+p.desc+'.\nJust ₹'+p.price+'. Order now & get '+off+'% OFF this weekend!\n\n'+tag,
+wa:'Hi! 👋 This is '+p.biz+'. Our '+p.name+' ('+p.desc+') is ₹'+p.price+' – '+off+'% OFF if you reply "YES" today. Shall I reserve one for you?',
+fb:p.biz+' presents '+p.name+'. '+p.desc+'. Loved by '+(p.ratings.length||'our')+' customers'+(p.ratings.length?' ('+avg(p.ratings).toFixed(1)+'★)':'')+'. Message us to order!'}}
+function openKit(id){var p=prods.filter(function(x){return x.id===id})[0],k=kit(p);
+$('mbody').innerHTML='<h2>Marketing Kit: '+esc(p.name)+'</h2><b>Instagram</b><div class="kit">'+esc(k.ig)+'</div><b>WhatsApp</b><div class="kit">'+esc(k.wa)+'</div><a class="btn sm" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(k.wa)+'">Send on WhatsApp</a><br><br><b>Facebook</b><div class="kit">'+esc(k.fb)+'</div><button class="btn alt sm" onclick="$(\'modal\').style.display=\'none\'">Close</button>';
+$('modal').style.display='flex'}
+function renderStudio(){var m=prods.filter(function(p){return p.owner===cur.email});
+$('mine').innerHTML=m.length?m.map(function(p){return '<div class="pc">'+imgOf(p)+'<div class="in"><b>'+esc(p.name)+'</b> · ₹'+p.price+'<p><span class="st">'+starStr(avg(p.ratings))+'</span> <span class="mu">('+p.ratings.length+')</span></p><button class="btn sm" onclick="openKit('+p.id+')">Marketing kit</button> <button class="btn alt sm" onclick="delP('+p.id+')">Delete</button></div></div>'}).join(''):'<p class="mu">No products yet – upload your first above.</p>';
+var t=trust(cur.email);$('ins').innerHTML='<p>Trust Score: <b>'+(t===null?'not rated yet':t+'/100')+'</b></p>'+m.map(function(p){return '<p class="mu">'+esc(p.name)+'</p><div class="bar" style="width:'+Math.max(2,avg(p.ratings)*20)+'%"></div>'}).join('')+
+(m.length?'<p class="mu" style="margin-top:10px">Tip: products with 5+ ratings raise your Trust Score fastest. Share your kit on WhatsApp and ask happy customers to rate.</p>':'')}
+
+function paintStars(){$('wStars').innerHTML=[1,2,3,4,5].map(function(n){return '<span onclick="wS='+n+';paintStars()">'+(n<=wS?'★':'☆')+'</span>'}).join('')}
+function rateSite(){if(!wS){toast('Pick a star rating');return}
+revs.unshift({name:cur?cur.name:'Guest',s:wS,t:$('wText').value||'Great!'});sv('mm_reviews',revs);wS=0;$('wText').value='';paintStars();stats();toast('Thanks for your review!')}
+function renderRev(){$('rsum').textContent=revs.length+' reviews · average '+avg(revs.map(function(r){return{s:r.s}})).toFixed(1)+' / 5';
+$('rlist').innerHTML=revs.map(function(r){return '<div class="box"><span class="st">'+starStr(r.s)+'</span><p>'+esc(r.t)+'</p><p class="mu">— '+esc(r.name)+'</p></div>'}).join('')}
+function stats(){$('sP').textContent=prods.length;$('sB').textContent=users.filter(function(u){return u.role==='owner'}).length;$('sR').textContent=revs.length?avg(revs.map(function(r){return{s:r.s}})).toFixed(1)+' ★':'–'}
+paintStars();stats();menu();
+</script>
+</body>
+</html>
